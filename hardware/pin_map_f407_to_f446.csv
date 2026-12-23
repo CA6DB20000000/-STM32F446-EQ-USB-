@@ -1,0 +1,26 @@
+﻿类别,序号,信号/功能,引脚名,旧芯片 F407VGT6 (LQFP100) 引脚号,新芯片 F446RET6 (LQFP64) 引脚号,模式/复用,源码位置,状态,备注
+代码定义·使用中,1,USB DM (OTG_FS),PA11,70,44,AF10 / GPIO_AF10_OTG_FS,"src/usbd_conf.c:66,70",使用中,引脚号变化；复用功能不变
+代码定义·使用中,2,USB DP (OTG_FS),PA12,71,45,AF10 / GPIO_AF10_OTG_FS,"src/usbd_conf.c:66,70",使用中,引脚号变化；复用功能不变
+代码定义·使用中,3,I2S2 WS (LRCK),PB12,51,33,AF5 / GPIO_AF5_SPI2,"drivers/BSP/bsp_audio.h:49,53",使用中,引脚号变化；复用功能不变
+代码定义·使用中,4,I2S2 CK (SCK/BCLK),PB13,52,34,AF5 / GPIO_AF5_SPI2,"drivers/BSP/bsp_audio.h:50,53",使用中,引脚号变化；复用功能不变
+代码定义·使用中,5,I2S2 SD (DATA),PB15,54,36,AF5 / GPIO_AF5_SPI2,"drivers/BSP/bsp_audio.h:51,53",使用中,引脚号变化；复用功能不变
+代码定义·使用中,6,I2S2 MCK (256Fs),PC6,63,37,AF5 / GPIO_AF5_SPI2,drivers/BSP/bsp_audio.h:52-56,使用中,F446 LQFP64 仍引出 PC6，迁移无需换脚
+代码定义·使用中,7,DAC MUTE (AUDIO_MUTE),PB8,95,61,GPIO 输出（低有效）,drivers/BSP/bsp_audio.h:30-38,使用中,低电平静音；极性按 DAC_PCM5102A / DAC_UDA1334ATS 切换
+代码定义·使用中,8,OLED SCL (软件 I2C),PB6,92,58,GPIO 推挽输出（BSRR 翻转）,"drivers/BSP/ssd1306.c:26-27,194-200",使用中,与 LED_GREEN(PB6) 定义冲突，但 LED 已停止初始化，实际归 OLED 使用
+代码定义·使用中,9,OLED SDA (软件 I2C),PB7,93,59,GPIO 推挽输出（BSRR 翻转）,"drivers/BSP/ssd1306.c:28-29,194-200",使用中,外部 4.7k 上拉到 +3V3
+代码定义·使用中,10,板载 LED (低有效),PC13,7,2,GPIO 输出（低有效）,drivers/BSP/bsp_misc.h:28-30,使用中,错误指示 / 主循环心跳
+代码定义·使用中,11,用户按键 / EXTI0,PA0,23,14,GPIO 输入中断（双边沿、上拉，优先级6）,drivers/BSP/bsp_misc.c:85-99,使用中,短按<1s循环切换增益 0dB→-3dB→+3dB；20ms 消抖
+硬件固定·调试时钟,12,SWDIO,PA13,72,46,SYS_JTMS-SWDIO,硬件固定（调试口）,硬件固定,ST-Link 调试下载
+硬件固定·调试时钟,13,SWCLK,PA14,76,49,SYS_JTCK-SWCLK,硬件固定（调试口）,硬件固定,ST-Link 调试下载
+硬件固定·调试时钟,14,HSE OSC_IN (有源晶振 OUT),PH0,12,5,RCC_OSC_IN,src/system_stm32f4xx.c / 原理图,硬件固定,有源 8MHz 晶振输出接此脚
+硬件固定·调试时钟,15,HSE OSC_OUT,PH1,13,6,RCC_OSC_OUT,原理图,硬件固定,有源晶振方案下悬空 NC
+硬件固定·调试时钟,16,NRST (复位),NRST,14,7,复位（低有效）,原理图,硬件固定,10k 上拉 + 100nF + 按键到 GND
+硬件固定·调试时钟,17,BOOT0,BOOT0,94,60,启动模式选择,原理图,硬件固定,10k 下拉到 GND，从 Flash 启动
+电源/地,18,VBAT,VBAT,6,1,电源,数据手册,电源,接 +3V3
+电源/地,19,VDD,VDD×6,11/19/28/50/75/100,19/32/48/64,电源,数据手册,电源,F407 有 6 个 VDD，F446 只有 4 个，均需接 +3V3 并退耦
+电源/地,20,VSS,VSS×4,10/27/74/99,18/31/47/63,地,数据手册,电源,均接地
+电源/地,21,VDDA,VDDA,22,13,模拟电源,数据手册,电源,F446 为 VDDA/VREF+ 复用脚
+电源/地,22,VSSA,VSSA,20,12,模拟地,数据手册,电源,F446 为 VSSA/VREF- 复用脚
+电源/地,23,VREF+,VREF+,21,与 VDDA(pin13) 共用,ADC 参考电压,数据手册,电源,F407 独立脚；F446 无独立 VREF+
+电源/地,24,VCAP_1,VCAP_1,49,30,内核稳压电容,数据手册,电源,必须外接 2.2µF 到 GND，漏接芯片不启动
+电源/地,25,VCAP_2,VCAP_2,73,无此脚,内核稳压电容,数据手册,电源,F446 LQFP64 无 VCAP_2，无需处理
