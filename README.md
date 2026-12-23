@@ -4,6 +4,12 @@
 
 A USB Audio Class 1.0 sound card built on STM32F446RET6 with a 10-band parametric EQ, OLED display, and a Windows control panel.
 
+
+##立创开源地址：
+https://oshwhub.com/e2a499816dd489/project_ntqviivg?jspm=hub.cg.nr.gc&jlc_vid=RVAMVAZeEgNcAQVTQwULAVFfE1VfXlZXRFdYUAYCFQcxVlNfQFhXUVxQQFBWVjsOAxUeFF5JWA4dDxMOAgNABAsLWARcBlBfTllfUQACQ1lXSBQUGAsLBBA5GRUfEQ0PAQZBAgAPAz4GExAWBFtBSAsVHxYGEgZIFA4DWA4LSgkbBUoEEAI%3D
+
+包含旧版工程，原理图，PCB制版文件。
+
 ## 功能 / Features
 
 - **USB Audio**：Audio Class 1.0 异步传输，44.1 / 48 / 96 kHz，24-bit 立体声；VID/PID `0x6666 / 0x1234`
